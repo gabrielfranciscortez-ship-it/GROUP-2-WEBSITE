@@ -1,0 +1,1021 @@
+/* =====================================================================
+   style.css  -  ALL WEBSITE STYLING
+
+   TABLE OF CONTENTS
+     1. Colors, fonts and base rules
+     2. Header and menu
+     3. Buttons
+     4. Hero banners and Home slider
+     5. Cards and grids
+     6. Page-specific parts (Models, Service, News, About, Contact)
+     7. Footer and popup window
+     8. Mobile screens (responsive)
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. COLORS, FONTS AND BASE RULES
+   Change a value here and it changes everywhere on the site.
+   ===================================================================== */
+:root {
+  /* Colors */
+  --red:   #e00000;     /* Yamaha red: buttons, lines, highlights */
+  --sand:  #e3dcc3;     /* beige: header, footer, feature strips  */
+  --cream: #f1ead0;     /* light beige: contact info box          */
+  --ink:   #111;        /* main text color                        */
+  --white: #fff;
+
+  /* Fonts (must match the <link> in each HTML file) */
+  --head: "Anton", "Oswald", Impact, "Arial Narrow", sans-serif;   /* headings, prices */
+  --body: "Poppins", "Segoe UI", Arial, sans-serif;                /* normal text      */
+
+  /* Maximum content width */
+  --max: 1180px;
+}
+
+/* Make width/height include padding and border (easier sizing) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.5;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* All headings use the heading font in CAPITAL letters */
+h1, h2, h3, h4 {
+  font-family: var(--head);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  margin: 0 0 0.4em;
+  font-weight: 400;
+}
+
+/* Centers content and limits its width */
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* The website is ONE page (index.html). Each "page" is a block with class "page";
+   main.js hides all of them except the one chosen in the menu. */
+.page[hidden] {
+  display: none;
+}
+
+/* Vertical spacing for each block of a page */
+.section {
+  padding: 48px 0;
+}
+
+/* Heading with the red bar on the left, e.g. "OUR LINEUP" */
+.section-title {
+  font-size: 2rem;
+  border-left: 6px solid var(--red);
+  padding-left: 12px;
+}
+
+
+/* =====================================================================
+   2. HEADER AND MENU
+   ===================================================================== */
+
+/* Header stays at the top while scrolling */
+#site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--sand);
+  box-shadow: 0 2px 6px #0002;
+}
+
+.header__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Logo = the Yamaha picture (yamaha-logo.png).
+   Only the HEIGHT is set; the width follows automatically so it is never stretched. */
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 54px;
+  width: auto;
+}
+
+/* Menu links (pushed to the right) */
+#nav {
+  margin-left: auto;
+  display: flex;
+  gap: 22px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+#nav a {
+  padding: 6px 0;
+  border-bottom: 3px solid transparent;
+}
+
+/* Red underline on hover and on the current page */
+#nav a:hover,
+#nav a.active {
+  border-color: var(--red);
+}
+
+/* Search, cart and hamburger icons */
+.tools {
+  display: flex;
+  gap: 10px;
+}
+
+.tools button {
+  background: none;
+  border: 0;
+  font-size: 1.3rem;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Search and cart icon pictures (same size so they look equal) */
+.tools button img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  transition: transform 0.2s;
+}
+
+.tools button:hover img {
+  transform: scale(1.12);               /* small grow effect on hover */
+}
+
+/* Hamburger is hidden on desktop (shown in section 8) */
+#btn-menu {
+  display: none;
+}
+
+/* Little red number on the cart icon */
+#cart-count {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.65rem;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  line-height: 16px;
+}
+
+
+/* =====================================================================
+   3. BUTTONS
+   .btn    = big red slanted button
+   .btn-sm = small outlined button (View Details, Book now)
+   ===================================================================== */
+.btn {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  border: 0;
+  padding: 12px 28px;
+  font: 700 0.95rem var(--body);
+  cursor: pointer;
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);   /* slanted sides */
+  transition: filter 0.2s;
+}
+
+.btn:hover {
+  filter: brightness(1.15);
+}
+
+/* Black version of the big button (used for "Add to cart" next to the red "Buy now") */
+.btn--dark {
+  background: var(--ink);
+}
+
+/* In the details popup the two buttons ("Add to cart" + "Buy now") sit side by side */
+.detail .cart-actions {
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+
+.detail .cart-actions .btn {
+  flex: 1;                              /* both buttons get equal width */
+  padding: 12px 10px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.btn-sm {
+  background: #fff;
+  border: 1px solid var(--red);
+  color: var(--red);
+  font: 600 0.7rem var(--body);
+  padding: 4px 10px;
+  cursor: pointer;
+  margin-top: 6px;
+  display: inline-block;
+}
+
+.btn-sm:hover {
+  background: var(--red);
+  color: #fff;
+}
+
+
+/* =====================================================================
+   4. HERO BANNERS AND HOME SLIDER
+   Big banner at the top of each page.
+   To use a real photo: background: url("your-photo.jpg") center/cover;
+   ===================================================================== */
+.hero {
+  position: relative;
+  color: #fff;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(120deg, #2b2b2b, #6e6a60 60%, #bdb6a4);
+}
+
+.hero .wrap {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  font-style: italic;
+}
+
+/* A different background for each page's banner */
+.hero--models {
+  background: linear-gradient(180deg, #8a8a80, #2a2a28);
+}
+
+.hero--about {
+  background: linear-gradient(120deg, #cfd4d8, #7d868d);
+  min-height: 420px;
+}
+
+.hero--service {
+  background: linear-gradient(110deg, var(--red) 0 30%, #2c2f6b 30%);
+}
+
+.hero--contact {
+  background: linear-gradient(180deg, #6aa7d8, #cfe5f5 55%, #555 55%);
+}
+
+.hero--contact h1,
+.hero--contact p {
+  color: #111;
+}
+
+/* Black text box on the About page */
+.hero--about .box {
+  background: #000;
+  padding: 20px;
+  max-width: 520px;
+  font: 400 1.2rem/1.4 var(--head);
+  letter-spacing: 0.06em;
+}
+
+/* ----- Home page slider (the big banner) -----
+   EASY SETTINGS: change the two numbers below to resize the banner and the bike.
+     --bike-height : how tall the motorcycle picture is
+     --hero-height : how tall the whole banner is                                  */
+#hero-slider {
+  --bike-height: clamp(380px, calc(100vh - 150px), 760px);   /* bike: follows screen height (was 340px at first) */
+  --hero-height: clamp(660px, calc(100vh - 10px), 900px);   /* banner: about one screen tall */
+
+  position: relative;
+  min-height: var(--hero-height);
+  overflow: hidden;
+  /* Two layers (top one first):
+     1) a soft white fade on the left so the black text stays easy to read
+     2) the race-track picture (hero-track.jpg), covering the whole banner.
+        "center 40%" decides which part of the picture is visible (sky + track). */
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 55%),
+    url("hero-track.jpg") center 40% / cover no-repeat;
+  background-color: #d9d6cf;            /* shown only if the picture cannot load */
+}
+
+/* All slides sit on top of each other; only the one with class "on" is visible */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(380px, 0.85fr) 2.15fr;   /* narrow text on the left, HUGE bike area on the right */
+  align-items: center;
+  gap: 10px;
+  padding: 20px 60px 40px 5vw;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s;             /* fade between slides */
+}
+
+.slide.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Text block (name, slogan, details, button, price) stays IN FRONT of the bike */
+.slide__text {
+  position: relative;
+  z-index: 2;
+}
+
+/* ----- Hero text: all LARGER than before ----- */
+.slide h1 {
+  font-size: clamp(2.8rem, 6vw, 6rem);       /* model name (was max 4.4rem) */
+  font-style: italic;
+}
+
+.slide h2 {
+  font-size: clamp(1.4rem, 2.4vw, 2.4rem);   /* slogan (was 1.5rem) */
+  font-style: italic;
+}
+
+.slide p {
+  max-width: 460px;                          /* "Scooter | 125cc" line (was 320px) */
+  font-size: 1.3rem;                         /* was the normal 1rem */
+  font-weight: 600;
+}
+
+/* Bigger "View Details" button inside the hero */
+.slide .btn {
+  font-size: 1.2rem;
+  padding: 16px 44px;
+}
+
+/* Price: now sits under the button (moved there in main.js) so it is always visible.
+   White text on a dark see-through panel so it is readable on the track picture. */
+.slide__srp {
+  display: inline-block;
+  margin-top: 26px;
+  font: 700 1.1rem var(--body);
+  color: #fff;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 12px 30px;
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);   /* slanted sides like the buttons */
+}
+
+.slide__srp strong {
+  display: block;
+  font: 3.4rem/1.1 var(--head);              /* big price (was 2.2rem) */
+  white-space: nowrap;                       /* keep "PHP 159,900" on ONE line */
+}
+
+/* Dots on the right side of the slider (bigger and easier to click) */
+.dots {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 3;
+}
+
+.dots button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--sand);
+  cursor: pointer;
+  padding: 0;
+}
+
+.dots button.on {
+  background: var(--red);               /* the current slide's dot */
+}
+
+
+/* =====================================================================
+   5. CARDS AND GRIDS
+   ===================================================================== */
+
+/* Auto-fitting columns: as many cards per row as the screen allows */
+.grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.grid--2 {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+/* One motorcycle card */
+.card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* (card photo box is defined in "PHOTO PLACEMENT FIX" below) */
+.card__img {
+  transition: transform 0.25s;
+}
+
+/* PHOTO PLACEMENT FIX
+   Each card has a box with a FIXED height. The photo is shrunk to fit INSIDE
+   that box (never cropped or stretched) and centered, so it can no longer
+   cover the name and price underneath. */
+.card__img {
+  /* EASY SETTING: how big the bike is inside its box (Models page, Home lineup).
+     80% = the "old" comfortable size with space around the bike.
+     Bigger number = bigger bike (e.g. 90%), smaller number = smaller bike (e.g. 70%). */
+  --card-bike-size: 80%;
+
+  position: relative;        /* the photo is positioned inside this box */
+  width: 100%;
+  max-width: 280px;
+  height: 210px;             /* the fixed box height for card photos (same for EVERY bike) */
+  overflow: hidden;          /* nothing can spill outside the box */
+  margin-bottom: 8px;        /* small gap between the photo and the name */
+}
+
+/* The photo gets an exact size (a % of the box) and sits in the exact middle.
+   object-fit: contain keeps the bike's shape and shows the WHOLE bike,
+   so it can never be cut at the edges. (Home slider photos are NOT affected:
+   they have their own rules further down.) */
+.card__img img,
+.card__img svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--card-bike-size);
+  height: var(--card-bike-size);
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Details popup: a bigger box for the photo */
+.detail .card__img {
+  --card-bike-size: 88%;     /* bike size inside the details popup (Add to cart / Buy now) */
+  max-width: none;
+  height: 260px;
+}
+
+/* NO MORE "SUDDEN ZOOM":
+   A photo marked data-pending (still being trimmed by main.js) stays invisible,
+   then fades in once it is ready, already at its final size. */
+.bike-photo {
+  transition: opacity 0.4s ease;
+}
+
+.bike-photo[data-pending] {
+  opacity: 0;
+}
+
+/* Home slider: the big bike photo.
+   margin-left: -5% lets the bike start a little behind the text column,
+   so it can be wider (the text stays in front thanks to z-index). */
+.slide__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -5%;
+  position: relative;
+  z-index: 1;
+}
+
+.slide__art img,
+.slide__art svg {
+  width: 100%;
+  height: var(--bike-height);            /* set at the top of the slider block */
+  filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.4));   /* soft shadow so the bike stands out on the track */
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Bike pops up a little when hovered */
+.card:hover .card__img {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.card h3 {
+  margin: 6px 0 0;
+  font-size: 1.1rem;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+/* Beige strip with 4 features (Home and Service pages) */
+.features {
+  background: var(--sand);
+}
+
+.features .wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.feature {
+  padding: 8px 18px;
+  border-left: 3px solid var(--red);
+  font-size: 0.8rem;
+}
+
+.feature:first-child {
+  border-left: 0;
+}
+
+.feature b {
+  display: block;
+  font-size: 0.95rem;
+}
+
+
+/* =====================================================================
+   6. PAGE-SPECIFIC PARTS
+   ===================================================================== */
+
+/* ----- Home: "Our Lineup" heading row ----- */
+.lineup-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.link-line {
+  font-weight: 700;
+  border-bottom: 3px solid var(--ink);
+}
+
+/* ----- Models page: filter sidebar + grid ----- */
+.models-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 30px;
+}
+
+#model-filters {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+#model-filters button {
+  background: var(--sand);
+  border: 0;
+  padding: 16px 12px;
+  font: 700 0.9rem var(--body);
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+#model-filters button.active {
+  background: var(--red);
+  color: #fff;
+}
+
+/* ----- Service page: package columns ----- */
+.package {
+  padding: 10px 24px;
+  border-left: 4px solid var(--red);
+}
+
+.package:first-child {
+  border-left: 0;
+}
+
+.package .price {
+  color: var(--red);
+  font: 1.6rem var(--head);
+  margin: 0;
+}
+
+.package ul {
+  list-style: none;
+  padding: 0;
+  font: 1.1rem var(--head);
+  letter-spacing: 0.05em;
+}
+
+.package li::before {
+  content: "- ";
+}
+
+/* ----- News page ----- */
+.news {
+  align-items: flex-start;
+  text-align: left;
+  border-left: 4px solid var(--red);
+  padding-left: 14px;
+}
+
+.news time {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+/* ----- About page: group members ----- */
+.members {
+  text-align: center;
+  font: 1.7rem/1.5 var(--head);
+}
+
+.members h2 {
+  font-size: 2.4rem;
+}
+
+/* ----- Contact page: info box + form ----- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 30px;
+}
+
+.info-box {
+  background: var(--cream);
+  border: 1px solid #999;
+  border-left: 6px solid var(--red);
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  font-weight: 600;
+}
+
+form {
+  display: grid;
+  gap: 14px;
+}
+
+label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+  border: 1px solid #555;
+  background: #fff;
+}
+
+/* Field with an error (added by JavaScript) */
+.invalid {
+  border-color: var(--red);
+  background: #fff1f1;
+}
+
+/* Message under the Send button */
+#form-msg {
+  font-weight: 600;
+  margin: 0;
+}
+
+#form-msg.ok  { color: #0a7a2f; }       /* success = green */
+#form-msg.err { color: var(--red); }    /* error   = red   */
+
+
+/* =====================================================================
+   7. FOOTER AND POPUP WINDOW
+   ===================================================================== */
+#site-footer {
+  background: var(--sand);
+  margin-top: 0;
+}
+
+.footer__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 24px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr 1.2fr;
+  gap: 24px;
+  font-size: 0.8rem;
+}
+
+.footer__inner h4 {
+  font: 700 0.85rem var(--body);
+}
+
+.footer__inner p {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Red line on the left of each footer column */
+.footer__inner > div {
+  border-left: 3px solid var(--red);
+  padding-left: 14px;
+}
+
+/* Popup window (details, cart, search) */
+dialog {
+  border: 0;
+  border-radius: 8px;
+  padding: 28px;
+  width: min(680px, 92vw);
+  max-height: 88vh;
+}
+
+dialog::backdrop {
+  background: #000a;                    /* dark area behind the popup */
+}
+
+.modal__x {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 1.8rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Model details popup: picture left, info right */
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+/* Cart list */
+.cart-list {
+  list-style: none;
+  padding: 0;
+}
+
+.cart-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.cart-list button {
+  background: none;
+  border: 0;
+  color: var(--red);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.total {
+  font-size: 1.1rem;
+}
+
+/* ----- Payment popup (GCash, Maya, BPI, BDO) ----- */
+
+/* Row of buttons under the cart / payment screens */
+.cart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+/* "1. Choose a payment method" / "2. Your details" */
+.pay-step {
+  font-size: 1.15rem;
+  margin: 22px 0 10px;
+}
+
+/* The 4 payment cards: 2 per row on phones, 4 per row on big screens */
+.pay-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 560px) {
+  .pay-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* One payment card = logo + name + type */
+.pay-option {
+  background: #fff;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  padding: 14px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font: 600 0.9rem var(--body);
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.pay-option:hover {
+  border-color: #999;
+  transform: translateY(-2px);
+}
+
+/* Every logo gets the same box so the 4 cards look equal */
+.pay-option img {
+  height: 42px;
+  width: 100%;
+  object-fit: contain;
+  margin-bottom: 6px;
+}
+
+.pay-option small {
+  font-weight: 400;
+  color: #666;
+}
+
+/* The chosen card: red border + light red background */
+.pay-option.selected {
+  border-color: var(--red);
+  background: #fff1f1;
+}
+
+/* Account number + instructions of the chosen method */
+#pay-details {
+  margin-top: 14px;
+  padding: 14px 18px;
+  background: var(--cream);
+  border-left: 6px solid var(--red);
+  font-size: 0.9rem;
+}
+
+#pay-details h4 {
+  font: 700 1rem var(--body);
+  text-transform: none;
+  margin: 0 0 8px;
+}
+
+#pay-details p {
+  margin: 2px 0;
+}
+
+#pay-details ol {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+
+/* Name / phone / reference fields */
+.pay-form {
+  display: grid;
+  gap: 12px;
+}
+
+/* Error message under the fields (red) */
+#pay-msg.err {
+  color: var(--red);
+  font-weight: 600;
+  margin: 10px 0 0;
+}
+
+/* Small grey demo warning at the bottom */
+.pay-note {
+  font-size: 0.75rem;
+  color: #777;
+  margin: 14px 0 0;
+}
+
+/* Thank-you box after paying */
+.pay-receipt {
+  background: var(--cream);
+  border-left: 6px solid var(--red);
+  padding: 12px 18px;
+  margin: 14px 0;
+}
+
+.pay-receipt p,
+.pay-receipt ul {
+  margin: 4px 0;
+}
+
+
+
+/* =====================================================================
+   8. MOBILE SCREENS  (820px wide or smaller)
+   ===================================================================== */
+@media (max-width: 820px) {
+
+  /* Show the hamburger; menu becomes a dropdown list */
+  #btn-menu {
+    display: block;
+  }
+
+  #nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--sand);
+    padding: 10px 20px;
+  }
+
+  #nav.open {
+    display: flex;                      /* "open" is added by the hamburger button */
+  }
+
+  #nav a {
+    padding: 12px 0;
+  }
+
+  .tools {
+    margin-left: auto;
+  }
+
+  /* Slider: text above the bike instead of beside it */
+  #hero-slider {
+    --bike-height: 340px;                /* bike photo size on phones */
+    --hero-height: 900px;                /* text + price + bike stack vertically */
+  }
+
+  .slide {
+    grid-template-columns: 1fr;
+    padding: 24px 40px 20px 20px;
+    align-content: center;
+  }
+
+  .slide__art {
+    margin-left: 0;                      /* no overlap on phones */
+  }
+
+  .dots button {
+    width: 16px;
+    height: 16px;
+  }
+
+  .logo img {
+    height: 42px;            /* smaller logo on phones */
+  }
+
+  /* Two-column layouts become one column */
+  .models-layout,
+  .contact-grid,
+  .detail {
+    grid-template-columns: 1fr;
+  }
+
+  #model-filters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Dividers between features/packages move from the side to the top */
+  .feature {
+    border-left: 0;
+  }
+
+  .package {
+    border-left: 0;
+    border-top: 3px solid var(--red);
+  }
+}
